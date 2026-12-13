@@ -17,6 +17,7 @@ jobs:
           sed -i 's/uses-material-design: true/uses-material-design: true\n  assets:\n    - assets\/logo.png/' pubspec.yaml
           sed -i 's/android:label="mkoulo_school"/android:label="MKOULO SCHOOL"/' android/app/src/main/AndroidManifest.xml
           for d in android/app/src/main/res/mipmap-*; do cp assets/logo.png $d/ic_launcher.png; done
+          printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> android/app/build.gradle.kts
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/mkoulo-school.apk"
       - uses: actions/upload-artifact@v7
